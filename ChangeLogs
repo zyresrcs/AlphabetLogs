@@ -1,0 +1,14 @@
+Version 1.0
+3:44 PM | 12/14/26
+# Alphabet | Changelog
+
++ Added: Brand new standalone, lightweight launcher (~1.28 MB) with zero embedded bloat. It grabs dependencies automatically, caches them in %LOCALAPPDATA%\Alphabet, and auto-detects your Roblox path (default Roblox, Bloxstrap, Fishstrap, or Program Files) with zero manual setup.
++ Added: Full F9 game console mirroring straight into the UI Console (print, warn, and error), plus a new "Copy" button in the header to grab logs in one click.
++ Added: Encrypted server-side CDN delivery (HMAC-SHA256 + per-request SHA-256 CTR stream) with strict byte-for-byte SHA-256 verification. Both the UI and module now self-update automatically.
++ Added: Cryptographic auth binding between the UI and the module (parent-PID Mutex + HMAC-SHA256 signed IPC pipe with anti-replay protection) to prevent spoofing or hijacking the connection.
++ Fixed: UI freezes and crashes when loading massive scripts (13k up to 130k+ lines) are gone thanks to O(N) JSON parsing, debounced Monaco syncing, and large-file optimizations.
++ Fixed: Console no longer locks up when a script spams thousands of logs at once; switched to batched DocumentFragment rendering with a 200-row cap.
++ Fixed: Resolved the ctfmon.exe Fail Fast Exception on the WebView2 host by disabling IME on that process and fixing focus forwarding.
++ Fixed: Patched isscriptable / setscriptable, double-firing on firetouchinterest, and the getmenv(nil) fallback — hitting 100% on IFert (129/129), ThoroughTest (108/108), and Vulnerability Check (48/48).
+- Removed: Stripped the Monaco minimap from the editor for a cleaner look and better performance.
+- Removed: All embedded binaries and public direct-download endpoints are gone (locked behind HTTP 403).
